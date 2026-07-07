@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>- Blanquería, Ropa Interior y más</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display para títulos elegantes e Inter para lectura -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff5f6',   // Rosa ultra claro
+                            100: '#ffebe2',  // Rosa pastel cálido
+                            200: '#ffd3db',  // Rosa tierno
+                            300: '#fca5b7',  // Rosa intermedio
+                            400: '#f87195',  // Rosa vibrante suave
+                            500: '#e05375',  // Rosa viejo / rosa oscuro chic
+                            600: '#be3256',  // Rosa acento fuerte
+                            900: '#4a111e',  // Contraste profundo
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sutiles animaciones y scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        .custom-shadow {
+            box-shadow: 0 10px 30px -15px rgba(224, 83, 117, 0.15);
+        }
+        .custom-shadow-lg {
+            box-shadow: 0 20px 40px -20px rgba(224, 83, 117, 0.25);
+        }
+        /* Ocultar barra de scroll del panel de administración */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Encabezado con diseño degradado y decoraciones orgánicas -->
+    <header class="relative overflow-hidden bg-gradient-to-b from-brand-100 via-brand-50 to-white pt-12 pb-10 px-4 text-center">
+        <!-- Círculos de fondo decorativos -->
+        <div class="absolute top-0 left-1/4 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-3xl opacity-60 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute top-0 right-1/4 w-72 h-72 bg-brand-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 -translate-y-1/2 pointer-events-none"></div>
+
+        <div class="relative max-w-4xl mx-auto flex flex-col items-center">
+            
+            <!-- Logo Circular Interactivo -->
+            <div class="relative group cursor-pointer mb-6" onclick="document.getElementById('logoInput').click()" title="Haz clic para cambiar el logo">
+                <div class="w-36 h-36 md:w-40 md:h-40 rounded-full p-1 bg-white border-2 border-brand-200 shadow-lg group-hover:border-brand-400 transition-all duration-300 overflow-hidden flex items-center justify-center">
+                    <img id="logoImg" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" alt="Logo de la tienda" class="w-full h-full object-cover rounded-full">
+                    
+                    <!-- Capa hover con icono de edición -->
+                    <div class="absolute inset-1 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white transition-opacity duration-300">
+                        <i class="fa-solid fa-camera text-xl mb-1"></i>
+                        <span class="text-xs font-semibold px-2 text-center leading-tight">Cambiar Logo</span>
+                    </div>
+                </div>
+                <!-- Pequeño indicador de que es editable -->
+                <span class="absolute bottom-1 right-1 bg-brand-500 text-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border-2 border-white group-hover:scale-110 transition-transform duration-200">
+                    <i class="fa-solid fa-pencil text-xs"></i>
+                </span>
+                <!-- Input de archivo oculto -->
+                <input type="file" id="logoInput" accept="image/*" class="hidden" onchange="previewLogo(this)">
+            </div>
+
+            <!-- Título de la Tienda -->
+            <h1 id="shopTitle" class="font-serif text-3xl md:text-5xl font-bold text-brand-900 tracking-wide mb-3">
+                Blanquería & Ropa Interior
+            </h1>
+
+            <!-- Separador Estilizado -->
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-12 h-[1px] bg-brand-300"></div>
+                <i class="fa-solid fa-heart text-brand-400 text-sm"></i>
+                <div class="w-12 h-[1px] bg-brand-300"></div>
+            </div>
+
+            <!-- Pie de Presentación Solicitado -->
+            <p id="shopDescription" class="font-sans text-sm md:text-base text-slate-600 max-w-xl leading-relaxed font-light px-4">
+                 Busco los mejores precios para que compres fácil y económico.
+            </p>
+        </div>
+    </header>
+
+    <!-- Contenido Principal: Grilla de 5 Fotos Interactivas -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full">
+        <div class="text-center mb-10">
+            <h2 class="font-serif text-2xl md:text-3xl text-brand-900 font-semibold inline-block relative pb-2">
+                Nuestros Productos
+                <span class="absolute bottom-0 left-1/4 right-1/4 h-[2px] bg-brand-300 rounded-full"></span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-2">Haz clic sobre un producto para elegir tus colores preferidos y realizar consultas de stock directas.</p>
+        </div>
+
+        <!-- Catálogo de productos interactivos (Manejado dinámicamente mediante JS para permitir edición fácil) -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+            <!-- Los 5 productos se insertan aquí vía JavaScript -->
+        </div>
+    </main>
+
+    <!-- Botón flotante para abrir configurador -->
+    <button onclick="toggleAdminPanel()" class="fixed left-6 bottom-6 z-40 bg-brand-900 hover:bg-brand-600 text-white rounded-full px-4 py-3 shadow-2xl flex items-center gap-2 transition-all duration-300 transform hover:scale-105 active:scale-95" title="Panel de control para personalizar tu página">
+        <i class="fa-solid fa-sliders text-lg animate-pulse"></i>
+        <span class="text-xs font-semibold tracking-wider uppercase">Editar Web</span>
+    </button>
+
+    <!-- Panel Lateral de Edición -->
+    <div id="adminPanel" class="fixed inset-y-0 left-0 w-full max-w-md bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Cabecera del Panel -->
+        <div class="p-6 bg-brand-100 border-b border-brand-200 flex items-center justify-between">
+            <div>
+                <h3 class="font-serif text-lg font-bold text-brand-900 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Personalizador Web
+                </h3>
+                <p class="text-xs text-brand-500">Configura tus datos, fotos, colores y precios.</p>
+            </div>
+            <button onclick="toggleAdminPanel()" class="text-slate-500 hover:text-brand-900 text-xl p-2 rounded-full hover:bg-white/50 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Contenido del Panel -->
+        <div class="p-6 overflow-y-auto flex-grow space-y-6 no-scrollbar">
+            <!-- Sección WhatsApp -->
+            <div class="bg-brand-50 p-4 rounded-2xl border border-brand-200/50 space-y-3">
+                <h4 class="font-semibold text-xs text-brand-900 uppercase tracking-widest flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i> Contacto de Ventas
+                </h4>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Número de WhatsApp (Con código de país, sin espacios)</label>
+                    <input type="text" id="adminPhone" placeholder="ej: 549112345678" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-500" oninput="updateShopContact()">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Mensaje Base de Consulta</label>
+                    <textarea id="adminMessage" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-500 resize-none" oninput="updateShopContact()"></textarea>
+                </div>
+            </div>
+
+            <!-- Sección Datos Generales -->
+            <div class="bg-brand-50 p-4 rounded-2xl border border-brand-200/50 space-y-3">
+                <h4 class="font-semibold text-xs text-brand-900 uppercase tracking-widest flex items-center gap-1.5">
+                    <i class="fa-solid fa-store text-sm text-brand-500"></i> Encabezado de la Página
+                </h4>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Nombre de la Tienda</label>
+                    <input type="text" id="adminTitle" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-500" oninput="updateHeaderText()">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Mensaje de Presentación</label>
+                    <textarea id="adminDesc" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-500 resize-none" oninput="updateHeaderText()"></textarea>
+                </div>
+            </div>
+
+            <!-- Sección Productos -->
+            <div class="space-y-4">
+                <h4 class="font-semibold text-xs text-brand-900 uppercase tracking-widest flex items-center gap-1.5 px-1">
+                    <i class="fa-solid fa-shirt text-sm text-brand-500"></i> Modificar los 5 Productos
+                </h4>
+                
+                <div id="adminProductsList" class="space-y-3">
+                    <!-- Los inputs de control de cada producto se generarán dinámicamente aquí -->
+                </div>
+            </div>
+
+            <!-- Exportador de Código -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                <h4 class="font-semibold text-xs text-slate-700 uppercase tracking-widest flex items-center gap-1.5">
+                    <i class="fa-solid fa-code text-sm"></i> Guardar Cambios en Código
+                </h4>
+                <p class="text-xs text-slate-500">¿Hiciste cambios y quieres conservarlos? Haz clic en "Generar Código", copia el bloque generado y guárdalo en tu archivo HTML final para que los cambios queden preestablecidos.</p>
+                <button onclick="exportCode()" class="w-full py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold transition-colors">
+                    Generar Código Guardable
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de Footer / WhatsApp con detalles elegantes -->
+    <footer class="bg-white border-t border-brand-100 py-12 px-6 relative mt-16">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            
+            <!-- Bloque de consulta rápida interactivo -->
+            <div class="bg-brand-50 rounded-2xl p-6 max-w-md mx-auto border border-brand-100 shadow-sm">
+                <h3 class="font-serif text-lg font-bold text-brand-900 mb-2">¿Tienes dudas sobre talles o modelos?</h3>
+                <p class="text-xs text-slate-500 mb-4">Haz clic abajo para chatear con nosotros ahora. ¡Te responderemos al instante!</p>
+                
+                <!-- Botón Principal de WhatsApp Integrado -->
+                <a id="mainWhatsappBtn" href="#" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-semibold text-sm px-6 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Consultar Stock y Pedidos</span>
+                </a>
+            </div>
+
+            <!-- Información Adicional Decorativa -->
+            <div class="flex justify-center gap-8 text-xs text-slate-400">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-truck-fast text-brand-400"></i> Envíos a todo el país</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-credit-card text-brand-400"></i> Pagos fáciles y económicos</span>
+            </div>
+
+            <!-- Derechos y firma -->
+            <div class="pt-6 border-t border-slate-100 text-xs text-slate-400 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 Boutique Blanquería & Ropa Interior. Todos los derechos reservados.</p>
+                <p class="flex items-center gap-1">Diseñado con <i class="fa-solid fa-heart text-brand-400"></i> para tu comodidad.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Bubble (Esquina inferior derecha) -->
+    <a id="bubbleWhatsappBtn" href="#" target="_blank" class="fixed right-6 bottom-6 z-40 bg-[#25D366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 transform hover:scale-110 active:scale-90 animate-bounce hover:animate-none" title="Consultas rápidas">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Notificaciones Personalizadas flotantes (Para evitar molestos alerts) -->
+    <div id="toastNotification" class="fixed top-6 right-6 z-50 transform translate-x-[150%] transition-transform duration-300 ease-out bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-brand-300"></i>
+        <span id="toastMessage" class="text-xs font-semibold"></span>
+    </div>
+
+    <!-- Modal de Vista Código Exportado -->
+    <div id="codeModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-2xl w-full flex flex-col max-h-[85vh] shadow-2xl animate-scaleIn">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-serif text-lg font-bold text-slate-900">Tu Configuración Guardable</h3>
+                <button onclick="closeCodeModal()" class="text-slate-400 hover:text-slate-900 text-xl p-2 rounded-full hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Copia esta variable de configuración y reemplaza el bloque original de la variable <code class="bg-slate-100 text-brand-600 px-1 rounded font-mono">shopConfig</code> que se encuentra al inicio de la etiqueta <code class="bg-slate-100 text-brand-600 px-1 rounded font-mono">&lt;script&gt;</code> al final de tu archivo HTML.</p>
+            <textarea id="exportedCodeTextarea" readonly class="flex-grow p-4 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl overflow-auto focus:outline-none resize-none h-60"></textarea>
+            <div class="mt-4 flex gap-3 justify-end">
+                <button onclick="closeCodeModal()" class="px-4 py-2 border border-slate-200 text-slate-600 text-xs font-semibold rounded-lg hover:bg-slate-50">Cerrar</button>
+                <button onclick="copyExportedCode()" class="px-5 py-2 bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold rounded-lg shadow-md transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-copy"></i> Copiar Código
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // CONFIGURACIÓN POR DEFECTO DE LA TIENDA
+        // Puedes modificar este objeto de configuración directamente aquí para que la página cargue por defecto con tus datos.
+        let shopConfig = {
+            title: "Boutique Blanquería & Ropa Interior",
+            description: "Blanquería, ropa interior y mas... Busco los mejores precios para que compres fácil y económico.",
+            logo: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80",
+            whatsappPhone: "549112345678", // Ingresa tu teléfono real con código de país sin símbolos (+ o -) ni espacios
+            defaultMessage: "¡Hola! Estoy visitando tu catálogo web y me interesa consultar stock del siguiente producto:",
+            products: [
+                {
+                    id: 1,
+                    name: "Juego de Sábanas Algodón Súper Soft",
+                    price: "12500",
+                    description: "Sábanas ultra suaves de 180 hilos. Máxima frescura y suavidad para tu descanso.",
+                    image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80",
+                    colors: [
+                        { name: "Blanco", hex: "#FFFFFF" },
+                        { name: "Rosa Pastel", hex: "#FFD3DB" },
+                        { name: "Gris Perla", hex: "#D1D5DB" },
+                        { name: "Beige Cálido", hex: "#E9D5C5" }
+                    ],
+                    selectedColorIndex: 0
+                },
+                {
+                    id: 2,
+                    name: "Set Toallas Algodón Premium (2 pcs)",
+                    price: "8900",
+                    description: "Absorción superior y tacto mullido. Incluye toallón de baño y toalla de mano.",
+                    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80",
+                    colors: [
+                        { name: "Blanco Nieve", hex: "#FFFFFF" },
+                        { name: "Rosa Viejo", hex: "#E05375" },
+                        { name: "Gris Claro", hex: "#E5E7EB" }
+                    ],
+                    selectedColorIndex: 1
+                },
+                {
+                    id: 3,
+                    name: "Pijama Algodón Sweet Dreams",
+                    price: "15200",
+                    description: "Pijama de dos piezas con detalles de encaje refinados, ideal para un descanso cómodo y con estilo.",
+                    image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80",
+                    colors: [
+                        { name: "Rosa Suave", hex: "#FFD3DB" },
+                        { name: "Gris Melange", hex: "#9CA3AF" },
+                        { name: "Blanco Crema", hex: "#FFFDF9" }
+                    ],
+                    selectedColorIndex: 0
+                },
+                {
+                    id: 4,
+                    name: "Conjunto Lencería Encaje Romantic",
+                    price: "9800",
+                    description: "Corpiño soft con aro y bombacha de fino encaje elastizado. Confort y elegancia diarios.",
+                    image: "https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=600&q=80",
+                    colors: [
+                        { name: "Blanco Puro", hex: "#FFFFFF" },
+                        { name: "Rosa Vintage", hex: "#E05375" },
+                        { name: "Negro Elegante", hex: "#1E293B" }
+                    ],
+                    selectedColorIndex: 1
+                },
+                {
+                    id: 5,
+                    name: "Almohadón Decorativo Velvet Rose",
+                    price: "4500",
+                    description: "Almohadón de felpa ultra suave para complementar y dar un toque cálido a tu cama o sillón.",
+                    image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80",
+                    colors: [
+                        { name: "Blanco", hex: "#FFFFFF" },
+                        { name: "Rosa", hex: "#FFD3DB" },
+                        { name: "Rosa Viejo", hex: "#E05375" }
+                    ],
+                    selectedColorIndex: 2
+                }
+            ]
+        };
+
+        // Cargar preferencias guardadas en el navegador si existen para comodidad del usuario
+        function initShopData() {
+            const savedConfig = localStorage.getItem('boutique_shop_config_custom');
+            if (savedConfig) {
+                try {
+                    shopConfig = JSON.parse(savedConfig);
+                } catch (e) {
+                    console.error("Error cargando configuración guardada, usando predeterminados.", e);
+                }
+            }
+            renderShop();
+            setupAdminControls();
+        }
+
+        // Función para renderizar toda la tienda basándose en la configuración activa
+        function renderShop() {
+            // Actualizar Encabezado
+            document.getElementById('logoImg').src = shopConfig.logo;
+            document.getElementById('shopTitle').innerText = shopConfig.title;
+            document.getElementById('shopDescription').innerText = shopConfig.description;
+
+            // Actualizar Enlaces de WhatsApp Generales
+            updateWhatsappLinks();
+
+            // Renderizar la grilla de productos
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            shopConfig.products.forEach((product, pIndex) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl overflow-hidden custom-shadow group hover:custom-shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col relative border border-brand-100";
+                
+                // Generación de la grilla de colores interactiva
+                let colorsHtml = '';
+                product.colors.forEach((color, cIndex) => {
+                    const isSelected = cIndex === product.selectedColorIndex;
+                    const borderStyle = isSelected 
+                        ? 'border-brand-500 scale-125 ring-2 ring-brand-100' 
+                        : 'border-slate-200 hover:scale-110';
+                    const innerDotColor = color.hex === '#FFFFFF' || color.hex === '#FFFDF9' ? 'bg-slate-100' : '';
+                    
+                    colorsHtml += `
+                        <button 
+                            onclick="selectColor(${pIndex}, ${cIndex})" 
+                            class="w-6 h-6 rounded-full border-2 ${borderStyle} transition-all duration-200 focus:outline-none flex items-center justify-center relative group/tooltip"
+                            style="background-color: ${color.hex};"
+                            title="${color.name}"
+                        >
+                            ${isSelected ? `<i class="fa-solid fa-check text-[10px] ${color.hex === '#FFFFFF' || color.hex === '#FFFDF9' ? 'text-slate-800' : 'text-white'}"></i>` : ''}
+                            <span class="absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] px-2 py-0.5 rounded opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">${color.name}</span>
+                        </button>
+                    `;
+                });
+
+                const activeColor = product.colors[product.selectedColorIndex] || { name: 'Por defecto' };
+
+                // Formateador de WhatsApp por producto individual
+                const itemWhatsappUrl = generateProductWhatsappUrl(product, activeColor);
+
+                card.innerHTML = `
+                    <!-- Contenedor Imagen Interactivo -->
+                    <div class="relative h-64 overflow-hidden bg-brand-50">
+                        <img id="prod-img-${product.id}" src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        
+                        <!-- Insignia de precio elegante -->
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full text-brand-900 font-bold text-sm shadow-md border border-brand-100">
+                            $${formatPrice(product.price)}
+                        </div>
+
+                        <!-- Botón interactivo flotante para cargar foto propia -->
+                        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button onclick="triggerProductImageUpload(${pIndex})" class="bg-white/90 backdrop-blur-md hover:bg-brand-100 hover:text-brand-900 text-slate-700 w-8.5 h-8.5 rounded-full flex items-center justify-center shadow-lg transition-colors border border-brand-100" title="Cambiar foto de este producto">
+                                <i class="fa-solid fa-camera text-xs"></i>
+                            </button>
+                            <input type="file" id="prod-file-input-${pIndex}" accept="image/*" class="hidden" onchange="previewProductImage(${pIndex}, this)">
+                        </div>
+
+                        <!-- Detalle decorativo inferior -->
+                        <div class="absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
+
+                    <!-- Contenido Informativo -->
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-lg font-bold text-slate-900 leading-tight group-hover:text-brand-500 transition-colors">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 leading-relaxed font-light line-clamp-3">
+                                ${product.description}
+                            </p>
+                        </div>
+
+                        <!-- Selector interactivo de colores solicitado -->
+                        <div class="pt-3 border-t border-brand-50/80">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-slate-500">Colores disponibles:</span>
+                                <span class="text-xs text-brand-500 font-medium">${activeColor.name}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                ${colorsHtml}
+                            </div>
+                        </div>
+
+                        <!-- Botón directo de compra/consulta con WhatsApp -->
+                        <a href="${itemWhatsappUrl}" target="_blank" class="w-full mt-4 bg-brand-50 hover:bg-brand-500 text-brand-900 hover:text-white border border-brand-200 font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-sm active:scale-95">
+                            <i class="fa-brands fa-whatsapp text-sm text-[#25D366] group-hover:text-white transition-colors"></i>
+                            <span>Consultar Stock de este color</span>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Formateador de números de precio
+        function formatPrice(val) {
+            return Number(val).toLocaleString('es-AR');
+        }
+
+        // Seleccionar color en un producto específico
+        function selectColor(productIndex, colorIndex) {
+            shopConfig.products[productIndex].selectedColorIndex = colorIndex;
+            
+            // Re-renderizar la grilla para aplicar el cambio estético de forma limpia
+            renderShop();
+            
+            // Guardar cambio de estado en el navegador
+            saveToLocalStorage();
+            
+            // Retroalimentación táctil/visual no invasiva
+            const prod = shopConfig.products[productIndex];
+            showToast(`Seleccionaste el color ${prod.colors[colorIndex].name} para "${prod.name}"`, "fa-solid fa-palette");
+        }
+
+        // Generar enlace WhatsApp codificado por Producto específico y color
+        function generateProductWhatsappUrl(product, color) {
+            const priceText = `$${formatPrice(product.price)}`;
+            const message = `${shopConfig.defaultMessage}\n\n🛍️ *${product.name}*\n🎨 *Color elegido:* ${color.name}\n💵 *Precio:* ${priceText}\n\n¿Tienen disponibilidad para coordinar la entrega?`;
+            return `https://wa.me/${shopConfig.whatsappPhone}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Actualizar links globales de WhatsApp
+        function updateWhatsappLinks() {
+            const generalMessage = "¡Hola! Quisiera realizar una consulta general sobre sus productos de Blanquería y Ropa Interior.";
+            const url = `https://wa.me/${shopConfig.whatsappPhone}?text=${encodeURIComponent(generalMessage)}`;
+            
+            document.getElementById('mainWhatsappBtn').href = url;
+            document.getElementById('bubbleWhatsappBtn').href = url;
+        }
+
+        // Alternar visibilidad del panel administrativo
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            const isOpen = panel.classList.contains('translate-x-0');
+            if (isOpen) {
+                panel.classList.add('-translate-x-full');
+                panel.classList.remove('translate-x-0');
+            } else {
+                panel.classList.remove('-translate-x-full');
+                panel.classList.add('translate-x-0');
+            }
+        }
+
+        // Subir y previsualizar logo personalizado
+        function previewLogo(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    shopConfig.logo = e.target.result;
+                    document.getElementById('logoImg').src = e.target.result;
+                    saveToLocalStorage();
+                    showToast("¡Logo actualizado con éxito!", "fa-solid fa-circle-check");
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Simular clic en subida de foto de un producto específico
+        function triggerProductImageUpload(index) {
+            document.getElementById(`prod-file-input-${index}`).click();
+        }
+
+        // Cargar foto para un producto individual
+        function previewProductImage(index, input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    shopConfig.products[index].image = e.target.result;
+                    saveToLocalStorage();
+                    renderShop();
+                    showToast(`Foto de producto ${index + 1} actualizada con éxito!`, "fa-solid fa-image");
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Guardar configuración actual en LocalStorage del navegador
+        function saveToLocalStorage() {
+            localStorage.setItem('boutique_shop_config_custom', JSON.stringify(shopConfig));
+        }
+
+        // Preparar controles de administración en el panel lateral
+        function setupAdminControls() {
+            // Cargar valores iniciales en los inputs de texto
+            document.getElementById('adminPhone').value = shopConfig.whatsappPhone;
+            document.getElementById('adminMessage').value = shopConfig.defaultMessage;
+            document.getElementById('adminTitle').value = shopConfig.title;
+            document.getElementById('adminDesc').value = shopConfig.description;
+
+            // Generar los formularios individuales para los 5 productos en el panel
+            const container = document.getElementById('adminProductsList');
+            container.innerHTML = '';
+
+            shopConfig.products.forEach((product, index) => {
+                const pBox = document.createElement('div');
+                pBox.className = "bg-white p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs shadow-sm";
+                
+                // Formular lista de colores con texto para edición básica simple
+                const colorTexts = product.colors.map(c => `${c.name}:${c.hex}`).join(', ');
+
+                pBox.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-1.5 mb-2">
+                        <span class="font-bold text-brand-900">Producto ${index + 1}</span>
+                        <button onclick="triggerProductImageUpload(${index})" class="text-brand-500 hover:text-brand-600 font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-camera"></i> Foto
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 font-medium">Nombre</label>
+                            <input type="text" id="p-name-${index}" value="${product.name}" class="w-full p-1.5 border border-slate-200 rounded focus:outline-none focus:border-brand-500 text-xs" oninput="updateProductFromPanel(${index})">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] text-slate-400 font-medium">Precio ($)</label>
+                                <input type="number" id="p-price-${index}" value="${product.price}" class="w-full p-1.5 border border-slate-200 rounded focus:outline-none focus:border-brand-500 text-xs" oninput="updateProductFromPanel(${index})">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400 font-medium">Colores (Formato: Nombre:ColorHex, ...)</label>
+                                <input type="text" id="p-colors-${index}" value="${colorTexts}" class="w-full p-1.5 border border-slate-200 rounded focus:outline-none focus:border-brand-500 text-[10px]" oninput="updateProductColorsFromPanel(${index})" title="Ejemplo: Blanco:#FFF, Rosa Viejo:#E05375">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 font-medium">Descripción Corta</label>
+                            <textarea id="p-desc-${index}" rows="2" class="w-full p-1.5 border border-slate-200 rounded focus:outline-none focus:border-brand-500 text-xs resize-none" oninput="updateProductFromPanel(${index})">${product.description}</textarea>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(pBox);
+            });
+        }
+
+        // Actualizar datos del encabezado en tiempo real
+        function updateHeaderText() {
+            shopConfig.title = document.getElementById('adminTitle').value;
+            shopConfig.description = document.getElementById('adminDesc').value;
+            
+            document.getElementById('shopTitle').innerText = shopConfig.title;
+            document.getElementById('shopDescription').innerText = shopConfig.description;
+            
+            saveToLocalStorage();
+        }
+
+        // Actualizar contacto en tiempo real
+        function updateShopContact() {
+            shopConfig.whatsappPhone = document.getElementById('adminPhone').value.trim();
+            shopConfig.defaultMessage = document.getElementById('adminMessage').value;
+            
+            updateWhatsappLinks();
+            renderShop(); // Actualiza los enlaces dentro de cada tarjeta de producto
+            saveToLocalStorage();
+        }
+
+        // Actualizar propiedades básicas de los productos desde el panel administrativo
+        function updateProductFromPanel(index) {
+            const product = shopConfig.products[index];
+            product.name = document.getElementById(`p-name-${index}`).value;
+            product.price = document.getElementById(`p-price-${index}`).value || 0;
+            product.description = document.getElementById(`p-desc-${index}`).value;
+
+            saveToLocalStorage();
+            renderShop();
+        }
+
+        // Procesar y actualizar colores del producto ingresados por texto
+        function updateProductColorsFromPanel(index) {
+            const textInput = document.getElementById(`p-colors-${index}`).value;
+            const product = shopConfig.products[index];
+            
+            // Intentar interpretar el texto en formato Nombre:Hex
+            const rawParts = textInput.split(',');
+            const formattedColors = [];
+
+            rawParts.forEach(part => {
+                const subParts = part.trim().split(':');
+                if (subParts.length === 2) {
+                    formattedColors.push({
+                        name: subParts[0].trim(),
+                        hex: subParts[1].trim()
+                    });
+                }
+            });
+
+            if (formattedColors.length > 0) {
+                product.colors = formattedColors;
+                // Ajustar el índice por si se redujo el arreglo
+                if (product.selectedColorIndex >= product.colors.length) {
+                    product.selectedColorIndex = 0;
+                }
+                saveToLocalStorage();
+                renderShop();
+            }
+        }
+
+        // Genera el código JS que el usuario puede guardar en su archivo final de manera fija
+        function exportCode() {
+            const configString = JSON.stringify(shopConfig, null, 4);
+            const exportText = `// REEMPLAZA el bloque original de la variable 'shopConfig' en tu HTML con esto:\nlet shopConfig = ${configString};`;
+            
+            document.getElementById('exportedCodeTextarea').value = exportText;
+            document.getElementById('codeModal').classList.remove('hidden');
+        }
+
+        function closeCodeModal() {
+            document.getElementById('codeModal').classList.add('hidden');
+        }
+
+        // Copiar el código exportado al portapapeles de manera confiable
+        function copyExportedCode() {
+            const textarea = document.getElementById('exportedCodeTextarea');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999); // Para móviles
+
+            try {
+                // Compatible con entornos iframe o restrictivos
+                document.execCommand('copy');
+                showToast("¡Código copiado al portapapeles! Guárdalo en tu archivo .html", "fa-solid fa-clipboard-check");
+                closeCodeModal();
+            } catch (err) {
+                showToast("No se pudo copiar automáticamente, por favor selecciona el texto manualmente.", "fa-solid fa-triangle-exclamation");
+            }
+        }
+
+        // Mostrar un sutil cartel flotante para interacciones en lugar de molestos alerts
+        function showToast(message, iconClass = "fa-solid fa-info-circle") {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+
+            msgEl.innerText = message;
+            iconEl.className = iconClass + " text-brand-300 text-lg";
+
+            // Mostrar el toast de inmediato con animación suave
+            toast.classList.remove('translate-x-[150%]');
+            toast.classList.add('translate-x-0');
+
+            // Ocultar automáticamente en 3.5 segundos
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0');
+                toast.classList.add('translate-x-[150%]');
+            }, 3500);
+        }
+
+        // Cargar todo al inicio
+        window.onload = function() {
+            initShopData();
+        };
+    </script>
+</body>
+</html>
